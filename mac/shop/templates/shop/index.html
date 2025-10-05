@@ -1,0 +1,155 @@
+{% extends 'shop/basic.html' %}
+{% block css %}
+        .col-md-3 {
+            display: inline-block;
+            margin-left: -4px;
+        }
+
+        .col-md-3 img {
+            max-width: 227px;
+            height: 242px;
+        }
+
+
+
+        body .no-padding {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .carousel-control-prev-icon {
+            background: black no-repeat center center;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5-2.5-2.5 2.5-2.5-1.5-1.5z'/%3e%3c/svg%3e");
+        }
+
+        .carousel-control-next-icon {
+            background: black no-repeat center center;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5 2.5 2.5-2.5 2.5 1.5 1.5 4-4-4-4z'/%3e%3c/svg%3e");
+
+        }
+        body .carousel-indicators{
+        bottom:0;
+        }
+
+
+        body .carousel-control-prev-icon,
+        body .carousel-control-next-icon{
+        background-color: blue;
+        
+          }
+
+        .carousel-control-prev,
+        .carousel-control-next{
+        top: auto;
+        bottom:auto;}
+
+
+      .carousel-control-prev,
+      .carousel-control-next {
+      top: auto;
+      bottom: auto;
+      padding-top: 225px;
+    }
+
+
+        .carousel-indicators .active{
+        background-color: blue;
+        }
+
+
+    {% endblock %}
+{% block body %}
+{% load static %}
+
+
+
+<!--        carousel indicators starts from here-->
+
+<div class="container" xmlns:data="http://www.w3.org/1999/xhtml">
+  {% for product, range, nSlides in allProds %}
+  <h2> {{product.0.category}} </h2>
+  <div class='row'>
+    <div id="demo{{forloop.counter}}" class="col carousel slide my-3" data-ride="carousel">'
+        <ul class="carousel-indicators">
+            <li data-target="#demo{{forloop.counter}}" data-slide-to="0" class="active"></li>
+    {% for i in range %}
+       <li data-target="#demo{{forloop.parentloop.counter}}" data-slide-to="{{i}}" ></li>
+    {% endfor %}
+</ul>
+
+<!--        slideshow starts here-->
+
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+            
+
+            {% for i in product %}
+            <div class="col-xs-3 col-sm-3 col-md-3">
+              <div class="card-align-item-center" style="width: 18rem;">
+                <img src='/media/{{i.image}}' class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h5 class="card-title">{{i.product_name}}</h5>
+                  <p class="card-text">{{i.desc|slice:"0:53"}}</p>
+                  <h6 class="card-title" >Price : <span id="pricepr{{i.id}}">{{i.price}}</span></h6>
+                  <button id='pr{{i.id}}' class="btn btn-primary cart" >add to cart</button>
+                 <a href="/shop/products/{{i.id}}"> <button id='qv{{i.id}}' class="btn btn-primary cart" >QuickView</button></a>
+
+
+                </div>
+              </div>
+            </div>
+
+            {% if forloop.counter|divisibleby:4 and forloop.counter > 0 and not forloop.last %}
+             </div><div class="carousel-item">
+            {% endif%}
+
+            {% endfor %}
+      </div>
+      
+
+      </div>
+        </div>
+
+<a class="carousel-control-prev " href="#demo{{forloop.counter}}" role="button" data-slide="prev">
+   <span class="carousel-control-prev-icon" aria-hidden="true" ></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a class="carousel-control-next" href="#demo{{forloop.counter}}" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+  {% endfor %}
+    </div>
+ {% endblock %}
+   {% block js %} 
+  <script>
+    console.log('working');
+    if(localStorage.getItem('cart') == null)
+{
+var cart={};
+}
+else{
+cart= JSON.parse(localStorage.getItem('cart'));
+}
+//jQuery starts here//
+$('.cart').click(function(){
+
+console.log('clicked');
+var idStr= this.id.toString();
+console.log(idStr);
+if(cart[idStr]!= undefined) {
+cart[idStr] = cart[idStr]+1;
+}
+else{
+cart[idStr] = 1;
+}
+console.log(cart);
+localStorage.setItem('cart', JSON.stringify(cart));
+});
+   
+
+  </script>
+   
+   
+   {% endblock %}
